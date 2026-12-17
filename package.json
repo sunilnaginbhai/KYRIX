@@ -1,0 +1,1 @@
+{"private":true,"workspaces":["frontend","backend"],"scripts":{"dev":"concurrently -k npm:dev:*","dev:web":"npm run dev -w frontend","dev:api":"npm run dev -w backend","build":"npm run build -w frontend && npm run build -w backend","start":"npm start -w backend"},"devDependencies":{"concurrently":"^9","prettier":"^3","playwright-core":"^1.55"}}

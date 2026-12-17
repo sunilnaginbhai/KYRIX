@@ -1,0 +1,15 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 88" fill="none" aria-hidden="true">
+  <g class="far-wing">
+    <path d="M46 47C64 33 63 14 55 3 54 15 43 19 37 29Z" fill="#123e9f"/>
+  </g>
+  <path d="M77 32 103 38 81 44Z" fill="#f4a82e"/>
+  <path d="M2 58Q28 60 44 46L59 31C70 18 89 21 92 38L84 40C77 63 61 73 33 68Q25 76 5 85L20 66Z" fill="#1649bc"/>
+  <path d="M33 68C50 67 59 57 62 48 66 36 79 34 87 40 80 61 58 77 33 68Z" fill="#f8fbff"/>
+  <path d="M39 69C57 67 66 58 72 49 76 43 83 40 87 40 76 63 57 74 39 69Z" fill="#b7d9ff"/>
+  <circle cx="77" cy="32" r="4.5" fill="#fff"/>
+  <circle cx="78" cy="32" r="2.6" fill="#102852"/>
+  <g class="near-wing">
+    <path d="M59 49C59 17 28 17 8 3 10 14 16 24 23 28L13 25C16 36 25 42 31 44L21 43C31 60 50 61 59 49Z" fill="#2563eb"/>
+    <path d="M58 49C48 35 35 35 23 28 36 39 46 38 58 49M55 52C48 48 40 47 31 44 39 50 48 50 55 52" fill="#a3cdff"/>
+  </g>
+</svg>

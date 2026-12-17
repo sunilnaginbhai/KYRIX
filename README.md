@@ -1,0 +1,42 @@
+﻿# Kivli
+
+Use Node.js 22.12+ or 24, npm and local MongoDB. No Docker required.
+
+## Local setup
+
+Run `npm ci` from the project root. If missing, copy `backend/.env.example` to `backend/.env`. Run `npm run dev` and visit http://localhost:5173. Vite proxies /api to Express on port 4000.
+
+For a compiled app run `npm run build` followed by `npm start` and open http://localhost:4000. Only run one API server per port.
+
+## Connect Groq
+
+Create a key at https://console.groq.com/keys and paste it after `GROQ_API_KEY=` in `backend/.env`. Development mode watches backend/.env. Restart the API after changes when using npm start. Keep the key out of browser code and version control. The default model is `openai/gpt-oss-20b`. Change GROQ_MODEL if needed. If GROQ_API_KEY is blank, the server can use AI_ENDPOINT, AI_MODEL and AI_KEY for another compatible endpoint.
+
+The AI provider receives the prompt, notebook name, preferred language and up to 3,000 characters each from four selected materials. Plan generation includes available time slots. Tutor requests include up to five recent exchanges. The server forwards generated text or validated plan and flashcard items as they arrive. Incomplete output stays out of the saved workspace.
+
+## First visit
+
+1. Describe a goal, optionally name a notebook and attach study materials. Text PDFs, TXT and Markdown are supported. The browser extracts up to 20,000 characters per file and reads at most the first 30 pages of a PDF. Scanned pages need OCR before upload.
+2. Pick one or two weeks, study days, minutes per session and a preferred time. The planner finds one available slot per selected day around existing events. Check the proposed dates and tasks before saving.
+3. Choose **Create with AI**, **Auto schedule** or **Manual**. Without a provider, Auto schedule builds a local plan from the goal and short lines in the materials. It does not contact an AI service. Manual mode lets you write individual tasks.
+4. Follow the optional workspace tour. You can replay it using **Take a tour** in the sidebar.
+
+## Workspace
+
+- Edit the goal, add tasks, open any milestone to reschedule it or mark it done. Plan edits are saved to the signed-in workspace.
+- Use the tutor sidebar to switch notebooks, manage materials, start a plan, draft notes or generate flashcards. A quiz needs at least two distinct answers in a notebook.
+- In-app reminders come from the schedule. Dates follow the browser locale. The interface is in English. The original HTML at the project root is a standalone reference.
+
+Edit frontend/src and rebuild. Generated dist files are overwritten during builds.
+
+Workspace updates are versioned and limited to 4 MB JSON. Each upload is limited to 10 MB. Set a long random SESSION_SECRET to preserve sessions between restarts. Production mode requires this secret and expects HTTPS behind one trusted proxy. Use a private MongoDB database.
+
+## Browser check
+
+After building, run `node tests/study-flow.cjs` with Chrome and local MongoDB running. This check uses ports 4458 and 4459, a temporary database and a local tutor endpoint. It covers registration, tour navigation, manual and local scheduling, PDF and TXT extraction, streamed plans, notes and cards, tutor context, quiz results, reload and mobile layouts. The local provider makes no external AI calls. Set CAPTURE=1 to save screenshots during the test.
+
+## Mobile interface
+
+At widths up to 850 px, the workspace uses a bottom tab bar, compact agenda and week/month calendar. Use the palette button in Books to choose a color for each notebook. Tap the notebook title in Tutor to open its drawer.
+
+Run `node tests/mobile.cjs` after building to check touch layouts at 320, 390 and 430 px. This test serves the built frontend with an isolated example workspace and does not use your account or API key. Set `CAPTURE=mobile-` to refresh mobile screenshots.

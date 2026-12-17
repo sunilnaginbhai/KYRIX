@@ -40,6 +40,7 @@ export function Builder({ data, subject, kind, first, close, commit }) {
     days: data.days,
     duration: +data.duration,
     weeks: 1,
+    priority: data.priority || "Balanced",
   });
   const controller = useRef(null);
   const completed = useRef(new Map());
@@ -108,7 +109,9 @@ export function Builder({ data, subject, kind, first, close, commit }) {
       return;
     }
     if (mode === "local") {
-      setRows(timed(localRoadmap(goal, materials, slots.length)));
+      setRows(
+        timed(localRoadmap(goal, materials, slots.length, config.priority)),
+      );
       setStep(2);
       return;
     }
@@ -125,7 +128,10 @@ export function Builder({ data, subject, kind, first, close, commit }) {
       await generateContent(
         {
           kind,
-          question: goal,
+          question:
+            plan && config.priority !== "Balanced"
+              ? goal + "\nStudy focus: " + config.priority
+              : goal,
           subject: book,
           slots: plan ? slots : [],
           language: data.language?.slice(0, 120),
@@ -212,8 +218,8 @@ export function Builder({ data, subject, kind, first, close, commit }) {
     <div className="builder" aria-busy={!!busy}>
       <div className="line">
         <div className="row">
-          <img width="34" src="/kivli.svg" alt="" />
-          <b>{first ? "Welcome to Kivli" : title}</b>
+          <img width="34" src="/kyrix.svg" alt="" />
+          <b>{first ? "Welcome to KYRIX" : title}</b>
         </div>
         <button
           className="flat"
@@ -284,14 +290,20 @@ export function Builder({ data, subject, kind, first, close, commit }) {
             {step === 0 && (
               <section className="stack reveal-panel">
                 <h2>
-                  {plan
-                    ? "What do you want to learn?"
-                    : card
-                      ? "What are you revising?"
-                      : "What should your note cover?"}
+                  {first
+                    ? "Build your first study plan"
+                    : plan
+                      ? "What do you want to learn?"
+                      : card
+                        ? "What are you revising?"
+                        : "What should your note cover?"}
                 </h2>
                 <label>
-                  {plan ? "Learning goal" : "Topic or instructions"}
+                  {plan && first
+                    ? "What topic will you study first?"
+                    : plan
+                      ? "Learning goal"
+                      : "Topic or instructions"}
                   <textarea
                     autoFocus
                     required
@@ -306,6 +318,23 @@ export function Builder({ data, subject, kind, first, close, commit }) {
                     onChange={(e) => setGoal(e.target.value)}
                   />
                 </label>
+                {first && (
+                  <fieldset className="focus-choice">
+                    <legend>What are you preparing for?</legend>
+                    {["Balanced", "Exam preparation", "Revision"].map(
+                      (priority, i) => (
+                        <button
+                          type="button"
+                          key={priority}
+                          aria-pressed={config.priority === priority}
+                          onClick={() => patch({ priority })}
+                        >
+                          {["Weekly classes", "An exam", "Revision"][i]}
+                        </button>
+                      ),
+                    )}
+                  </fieldset>
+                )}
                 {plan && (
                   <label>
                     Notebook

@@ -1,4 +1,4 @@
-﻿import mark from "./kivli.svg?raw";
+﻿import mark from "./kyrix.svg?raw";
 import "./valley.css";
 
 // One continuous ridge for each layer. Grow the trees from the same curve.

@@ -1,4 +1,4 @@
-﻿# Kivli
+﻿# KYRIX
 
 Use Node.js 22.12+ or 24, npm and local MongoDB. No Docker required.
 
@@ -26,6 +26,24 @@ The AI provider receives the prompt, notebook name, preferred language and up to
 - Edit the goal, add tasks, open any milestone to reschedule it or mark it done. Plan edits are saved to the signed-in workspace.
 - Use the tutor sidebar to switch notebooks, manage materials, start a plan, draft notes or generate flashcards. A quiz needs at least two distinct answers in a notebook.
 - In-app reminders come from the schedule. Dates follow the browser locale. The interface is in English. The original HTML at the project root is a standalone reference.
+
+## Routes
+
+- `/` Overview
+- `/books` My Notebooks
+- `/plan` Study Planner
+- `/calendar` Calendar
+- `/sources` My Sources
+- `/study` AI Tutor
+- `/flashcards` Flashcards
+- `/quizzes` Practice Quizzes
+- `/revision` Revision Center
+- `/progress` Progress Analytics
+- `/wellbeing` Wellbeing
+- `/notifications` Notifications
+- `/settings` Settings
+
+Routes can be opened directly and survive reloads. Unknown paths return to `/`.
 
 Edit frontend/src and rebuild. Generated dist files are overwritten during builds.
 

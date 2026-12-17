@@ -138,7 +138,7 @@ export function buildSlots({ start, days, at, duration, weeks }, events) {
 }
 
 // Offline planning uses material headings and the student's own list of topics.
-export function localRoadmap(goal, sources, count) {
+export function localRoadmap(goal, sources, count, priority = "Balanced") {
   const fromNotes = sources.flatMap((f) =>
     f.body
       .split(/\r?\n/)
@@ -173,6 +173,16 @@ export function localRoadmap(goal, sources, count) {
       "Test yourself on the hardest points and record what still needs work.",
     ],
   ];
+  if (priority === "Exam preparation")
+    actions[0] = [
+      "Exam practice",
+      "Attempt a timed practice question, then check your working.",
+    ];
+  if (priority === "Revision")
+    actions[0] = [
+      "Recall",
+      "Write what you remember before checking your notes. Mark gaps to revisit.",
+    ];
   return Array.from({ length: count }, (_, i) => {
     const topic = topics[i % topics.length];
     const [title, task] =

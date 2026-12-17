@@ -1,299 +1,473 @@
-﻿.public-page {
-  background: #fff;
-  color: #132844;
+body .public-page {
+  --t: var(--ink);
+  --m: #435b7a;
+  --b: #deddd8;
+  --a: var(--blue);
+  --s: #fff;
   --bg: #fff;
-  --a: #2455d8;
-  --m: #526580;
-}
-.public-page > header {
-  position: sticky;
-  top: 0;
-  z-index: 4;
-  padding-block: 15px;
-  background: #ffffffed;
-  backdrop-filter: blur(14px);
+  color: var(--t);
+  background: white;
 }
 .public-page a {
   color: inherit;
   text-decoration: none;
-  font-weight: 550;
-  transition: color 0.2s;
 }
 .public-page a:hover {
-  color: var(--a);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
-.public-page nav a {
-  color: var(--m);
-  font-size: 0.92rem;
+.public-page .site-head {
   position: relative;
+  z-index: 2;
+  flex-wrap: nowrap;
+  border: 0;
+  max-width: 1440px;
+  margin: auto;
+  min-height: 80px;
+  padding: 12px clamp(22px, 5.2vw, 84px);
 }
-.public-page nav a::after {
+.site-head .brand {
+  font-size: 2rem;
+  gap: 6px;
+  line-height: 1;
+}
+.site-head nav {
+  display: flex;
+  gap: 32px;
+  font-size: 0.92rem;
+}
+.site-head .flat {
+  font-size: 0.92rem;
+}
+.site-head .primary {
+  padding-inline: 19px;
+}
+.site-head .menu-toggle {
+  display: none;
+}
+.skip-to {
+  position: fixed;
+  left: 12px;
+  top: -80px;
+  background: white;
+  padding: 12px;
+  z-index: 5;
+}
+.skip-to:focus {
+  top: 8px;
+}
+.public-page .site-content {
+  width: 100%;
+  max-width: 1440px;
+  margin: auto;
+  padding: 0 clamp(16px, 2.6vw, 44px);
+}
+.study-cover {
+  background: var(--blue);
+  border-radius: 22px;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: clamp(24px, 4vw, 80px);
+  align-items: center;
+  padding: clamp(50px, 5.4vw, 88px) clamp(28px, 5.4vw, 90px);
+}
+.section-label,
+.sheet-total > span,
+.day-chart button,
+.duration-control b {
+  font:
+    550 0.71rem/1.5 ui-monospace,
+    Consolas,
+    monospace;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+}
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+.cover-copy {
+  color: white;
+}
+.cover-copy h1 {
+  font-size: clamp(4rem, 6.8vw, 6.65rem);
+  font-weight: 490;
+  letter-spacing: -0.075em;
+  line-height: 0.99;
+  margin: 27px 0 22px;
+}
+.cover-copy h1 em {
+  color: #ffd2a7;
+  font-family: Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.075em;
+}
+.cover-copy p {
+  color: #f1f5ff;
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  line-height: 1.5;
+  max-width: 38ch;
+  margin: 0;
+}
+.cover-actions {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  flex-wrap: wrap;
+  margin-top: 31px;
+}
+.cover-actions a {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 540;
+}
+.cover-actions button {
+  padding: 14px 22px;
+}
+.paper-wrap {
+  position: relative;
+  width: min(100%, 415px);
+  justify-self: center;
+  padding: 12px 4px 8px;
+}
+.paper-wrap::before {
   content: "";
   position: absolute;
-  bottom: -4px;
-  inset-inline: 0;
-  height: 2px;
-  background: var(--a);
-  transform: scaleX(0);
-  transition: transform 0.22s;
+  inset: 26px -2px 3px 8px;
+  background: var(--orange);
+  border: 1px solid #274268;
+  border-radius: 14px;
+  transform: rotate(2.5deg);
 }
-.public-page nav a:hover::after {
-  transform: scaleX(1);
+.public-page #week.plan-sheet {
+  position: relative;
+  padding: 28px clamp(18px, 2.4vw, 40px) 18px;
+  background: #fffdf6;
+  border: 1px solid #274268;
+  border-radius: 13px;
 }
-.public-page .brand {
-  font-size: 1.43rem;
-  font-weight: 720;
-  letter-spacing: -0.055em;
-}
-.public-page .hero,
-.public-page .public-block {
-  scroll-margin-top: 78px;
-}
-.public-page .hero strong {
-  color: var(--a);
-}
-.public-page .hero p {
-  line-height: 1.65;
-}
-.public-page .hero:after {
-  background: linear-gradient(transparent, #fff);
-}
-.public-page .public-block {
-  max-width: 1180px;
-  width: 89%;
-  margin: auto;
-  padding: clamp(56px, 7vw, 105px) 0;
-}
-.public-page .public-block h2 {
-  font-size: clamp(1.9rem, 3.3vw, 3rem);
-  letter-spacing: -0.045em;
-  font-weight: 650;
-  line-height: 1.14;
-  margin: 0 0 24px;
-  text-wrap: balance;
-}
-.public-page .public-block p {
-  font-size: 1.02rem;
-  line-height: 1.7;
-}
-.public-page #how {
-  padding-top: 48px;
-}
-.public-page #how h2 {
-  margin-bottom: 44px;
-}
-.workflow {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 32px;
-}
-.workflow section {
-  border-top: 1px solid #d9e3f2;
-  padding-top: 26px;
-  transition:
-    transform 0.25s,
-    border-color 0.25s;
-}
-.workflow section:hover {
-  border-color: var(--a);
-  transform: translateY(-5px);
-}
-.workflow h3 {
-  font-size: 1.18rem;
-}
-.public-page #how svg {
-  height: 30px;
-  width: 30px;
-  color: #275dde;
-  margin-bottom: 20px;
-  transition: transform 0.2s;
-}
-.workflow section:hover svg {
-  transform: rotate(-7deg);
-}
-#week,
-.faq {
-  display: grid;
-  grid-template-columns: 1fr 1.25fr;
-  gap: 9%;
-  align-items: center;
-}
-.public-page #week {
-  background: #eaf3ff;
-  border-radius: 26px;
-  padding: clamp(28px, 5vw, 76px);
-}
-#week p {
-  margin-bottom: 24px;
-}
-#week button.primary,
-.public-page footer button {
-  padding: 13px 20px;
-}
-.week-sample {
-  background: white;
-  padding: clamp(17px, 3vw, 36px);
-  border-radius: 18px;
-  box-shadow: 0 12px 45px #29497512;
-}
-.week-sample strong {
-  display: block;
-  font-size: 2.3rem;
-  font-weight: 650;
-  letter-spacing: -0.04em;
-  animation: arrive 0.22s;
-}
-.sample-days {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 6px;
-  margin-block: 10px 24px;
-}
-.sample-days button {
-  height: 112px;
+.binding {
+  position: absolute;
+  top: -9px;
+  left: 9%;
+  width: 82%;
   display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  background: transparent;
-  border: 0;
-  gap: 5px;
-  padding: 0;
-  font-size: 0.78rem;
-  color: var(--m);
+  justify-content: space-between;
 }
-.sample-days button span {
-  width: 85%;
-  min-height: 7px;
-  border-radius: 5px;
-  background: #dfe7f3;
-  transition:
-    background-color 0.25s,
-    height 0.26s ease-out;
+.binding i {
+  width: 7px;
+  height: 18px;
+  border: 1px solid #252327;
+  border-radius: 8px;
+  background: #4e668c;
 }
-.sample-days button[aria-pressed="true"] span {
-  background: var(--a);
-}
-.sample-days button:hover span {
-  background: #318784;
-}
-.week-sample input {
-  accent-color: var(--a);
-  width: 100%;
-  cursor: pointer;
-  padding: 0;
-  margin: 9px 0 0;
-}
-.faq {
-  align-items: start;
-}
-.faq details {
-  border-top: 1px solid #d9e3f2;
-}
-.faq summary {
-  list-style: none;
-  cursor: pointer;
+.sheet-heading,
+.sheet-total,
+.duration-control > span {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  font-size: 1.06rem;
-  font-weight: 580;
-  letter-spacing: -0.015em;
-  padding: 21px 0;
+  gap: 10px;
 }
-.faq summary:hover {
-  color: var(--a);
+.sheet-heading {
+  border-bottom: 1px solid #b7b3a9;
+  padding: 5px 0 16px;
 }
-.faq summary svg {
-  transition: transform 0.2s;
+.sheet-heading h2 {
+  font:
+    400 clamp(1.7rem, 2.4vw, 2.25rem)/1.12 Georgia,
+    serif;
+  letter-spacing: -0.05em;
+  margin: 0;
 }
-.faq details[open] svg {
+.sheet-total {
+  margin: 17px 0 8px;
+}
+.sheet-total strong {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.day-chart {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+.day-chart button {
+  display: grid;
+  justify-content: stretch;
+  gap: 5px;
+  padding: 0;
+  color: #393433;
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+}
+.track {
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  height: 84px;
+  border-block: 1px solid #dbd7cb;
+  background: repeating-linear-gradient(
+    to top,
+    transparent 0 20px,
+    #e5e1d8 20px 21px
+  );
+}
+.bar-fill {
+  display: flex;
+  justify-content: center;
+  align-items: start;
+  width: 60%;
+  background: #cbc8be;
+  border-radius: 4px 4px 0 0;
+}
+.day-chart [aria-pressed="true"] .bar-fill {
+  background: var(--orange);
+  border: 1px solid #a85a1d;
+  padding-top: 3px;
+}
+.day-chart button:hover .bar-fill {
+  background: #ffc680;
+}
+.duration-control {
+  display: block;
+  color: #232323;
+  margin: 17px 0 6px;
+}
+.duration-control input {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  min-height: 30px;
+  accent-color: var(--blue);
+}
+.plan-sheet .use-schedule {
+  background: transparent;
+  color: #222;
+  width: 100%;
+  border-color: #a5a298;
+  min-height: 42px;
+}
+.public-page .study-tools {
+  padding: clamp(52px, 6vw, 90px) clamp(6px, 2.7vw, 45px);
+}
+.study-tools h2,
+.study-faq h2,
+.site-foot h2 {
+  font-size: clamp(2.3rem, 3.8vw, 3.8rem);
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: -0.06em;
+}
+.public-page #how h2 {
+  margin: 12px 0 29px;
+}
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+.feature-grid section {
+  border-top: 1px solid #bab9b2;
+  padding: 20px 0 0;
+}
+.feature-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--apricot);
+  display: grid;
+  place-items: center;
+  margin-bottom: 18px;
+}
+.feature-grid section:nth-child(2) .feature-icon {
+  background: var(--sky);
+}
+.feature-grid section:nth-child(3) .feature-icon {
+  background: var(--sky);
+}
+.feature-grid section:nth-child(4) .feature-icon {
+  background: var(--apricot);
+}
+.public-page .feature-grid h3 {
+  font-weight: 570;
+  font-size: 1.15rem;
+  margin: 0 0 8px;
+}
+.feature-grid p {
+  margin: 0;
+  max-width: 30ch;
+  line-height: 1.55;
+}
+.study-faq {
+  display: grid;
+  grid-template-columns: 1fr 1.55fr;
+  gap: 24px;
+  background: var(--ice);
+  padding: clamp(32px, 5vw, 76px);
+  border-radius: 20px;
+}
+.study-faq details {
+  border-bottom: 1px solid #b4c8e2;
+}
+.study-faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 64px;
+  font-weight: 550;
+  cursor: pointer;
+  list-style: none;
+}
+.study-faq summary svg {
+  flex: none;
+}
+.study-faq details[open] svg {
   transform: rotate(45deg);
 }
-.faq details[open] p {
-  animation: arrive 0.2s;
-  margin-bottom: 24px;
+.study-faq p {
+  color: var(--ink);
+  margin-bottom: 18px;
 }
-.public-page footer.public-block {
-  border-top: 1px solid #d9e3f2;
-  text-align: center;
-  display: grid;
-  justify-items: center;
-  gap: 16px;
+.public-page .site-foot {
+  max-width: none;
+  width: 100%;
+  background: #16409b;
+  color: white;
+  margin: 48px 0 0;
+  padding: 46px max(6%, calc((100vw - 1250px) / 2));
+  text-align: left;
 }
-.public-page footer a {
-  font-size: 0.88rem;
-  color: var(--m);
+.site-foot > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
 }
-@media (prefers-reduced-motion: no-preference) {
-  html:has(.public-page) {
-    scroll-behavior: smooth;
-  }
-  .reveal {
-    opacity: 0;
-    transform: translateY(22px);
-    transition:
-      opacity 0.55s,
-      transform 0.65s cubic-bezier(0.2, 0.7, 0.3, 1);
-  }
-  .reveal.in-view {
-    opacity: 1;
-    transform: none;
-  }
+.site-foot > div + div {
+  border-top: 1px solid #5979b3;
+  margin-top: 40px;
+  padding-top: 22px;
 }
-@media (max-width: 920px) {
-  .workflow {
-    grid-template-columns: 1fr 1fr;
+.site-foot button {
+  background: white;
+  color: var(--ink);
+}
+@media (max-width: 850px) {
+  .public-page .site-head {
+    min-height: 64px;
+    padding: 10px 18px;
   }
-  #week,
-  .faq {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-  .public-page header nav {
+  .site-head nav {
     display: none;
   }
-}
-@media (max-width: 560px) {
-  .public-page .brand {
-    font-size: 1.12rem;
+  .site-head nav.expanded {
+    position: absolute;
+    top: 100%;
+    inset-inline: 0;
+    display: grid;
+    background: white;
+    padding: 12px 22px 22px;
+    border-bottom: 1px solid var(--b);
     gap: 4px;
   }
-  .public-page .brand img {
-    width: 31px;
+  .site-head nav a {
+    padding: 12px 0;
   }
-  .public-page header .row {
-    gap: 3px;
-  }
-  .public-page header button {
-    font-size: 0.84rem;
-    padding: 9px 7px;
-  }
-  .public-page .public-block {
-    width: 91%;
-  }
-  .workflow {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-  .workflow section {
+  .site-head .menu-toggle {
     display: grid;
-    grid-template-columns: 32px 1fr;
-    gap: 0 16px;
+    min-width: 44px;
   }
-  .workflow section p {
-    grid-column: 2;
+  .study-cover {
+    grid-template-columns: 1fr 1fr;
+    padding: 42px 22px;
+    gap: 18px;
   }
-  .public-page #week {
-    padding: 22px 16px;
+  .cover-copy h1 {
+    font-size: clamp(3rem, 6.7vw, 4rem);
   }
-  .sample-days button {
-    font-size: 0.68rem;
+  .feature-grid {
+    grid-template-columns: 1fr 1fr;
   }
-  .sample-days {
-    gap: 2px;
+}
+@media (max-width: 680px) {
+  .public-page .site-content {
+    padding: 0;
   }
-  .public-page .hero p {
-    font-size: 0.97rem;
+  .study-cover {
+    grid-template-columns: 1fr;
+    padding: 42px 22px 30px;
+    border-radius: 0;
+    gap: 25px;
   }
+  .cover-copy h1 {
+    font-size: clamp(3.2rem, 12vw, 4.5rem);
+    margin: 18px 0;
+  }
+  .cover-copy p {
+    max-width: 36ch;
+  }
+  .cover-actions {
+    margin-top: 20px;
+    gap: 18px;
+  }
+  .public-page .study-tools {
+    padding: 46px 22px;
+  }
+  .public-page .study-faq {
+    grid-template-columns: 1fr;
+    padding: 36px 22px;
+    border-radius: 0;
+  }
+  .study-faq h2 br {
+    display: none;
+  }
+  .study-faq h2 br::after {
+    content: " ";
+  }
+  .public-page .site-foot {
+    margin: 0;
+  }
+  .site-foot > div:first-child {
+    align-items: start;
+    flex-direction: column;
+  }
+  .site-head .primary svg {
+    display: none;
+  }
+  .feature-grid {
+    gap: 24px 18px;
+  }
+}
+@media (max-width: 380px) {
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.public-page .cover-actions .primary,
+.public-page .cover-actions .primary:hover:not(:disabled) {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: #242b37;
+}
+.public-page .cover-actions .primary:hover:not(:disabled) {
+  background: #ffb674;
+}
+.cover-actions :focus-visible {
+  outline-color: white;
+}
+.public-page .plan-sheet {
+  color: var(--ink);
+}
+.public-page .use-schedule {
+  color: var(--blue);
+  border-color: #9eb8e2;
+}
+.site-foot button {
+  color: var(--blue);
 }

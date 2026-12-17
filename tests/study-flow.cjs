@@ -87,6 +87,19 @@
     await p.goto("http://127.0.0.1:4458");
     const click = (t) => p.getByText(t, { exact: true }).first().click(),
       nav = (t) => p.locator("aside").getByText(t, { exact: true }).click();
+    await click("Sign in");
+    await click("Try the demo");
+    await p.waitForSelector(".demo-notice");
+    assert.equal(await p.locator(".milestone").count(), 3);
+    await p.reload();
+    await p.waitForSelector(".demo-notice");
+    await nav("AI Tutor");
+    await p
+      .getByRole("button", { name: "Save flashcard", exact: true })
+      .waitFor();
+    await p.click("button.back");
+    await click("Exit demo");
+    await p.waitForSelector(".public-page");
     await click("Get started");
     await p.fill("[name=name]", "QA");
     await p.fill("[name=email]", "test@example.test");
@@ -185,6 +198,7 @@
     await p.fill("[name=email]", "flow@example.test");
     await p.fill("[name=password]", "strongPassword");
     await click("Continue");
+    await click("An exam");
     await p.fill(".builder textarea", "Study algebra");
     await p.setInputFiles(".builder input[type=file]", {
       name: "topics.txt",
@@ -211,6 +225,10 @@
     await p.waitForSelector(".preview-line");
     await p.waitForSelector(".draft-item");
     assert.equal(await p.locator(".draft-item").count(), 3);
+    assert.match(
+      JSON.parse(received.messages.at(-1).content).question,
+      /Exam preparation/,
+    );
     assert.deepEqual(JSON.parse(received.messages.at(-1).content).sources, [
       "Linear equations",
       "Graphs and equations",
@@ -258,6 +276,7 @@
     await click("Save note");
     await p.waitForTimeout(400);
     await p.reload();
+    await nav("Overview");
     await p.waitForSelector(".milestone .complete");
     assert.equal(await p.locator(".tour-dialog").count(), 0);
     assert.equal(

@@ -7,7 +7,7 @@ export function panel(render, done, style = "build-dialog") {
   dialog.className = style;
   dialog.setAttribute(
     "aria-label",
-    style === "tour-dialog" ? "Kivli feature tour" : "Create study content",
+    style === "tour-dialog" ? "KYRIX feature tour" : "Create study content",
   );
   document.body.append(dialog);
   const root = createRoot(dialog);

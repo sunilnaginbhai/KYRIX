@@ -1,17 +1,17 @@
-﻿import React, { useState, useEffect, useMemo } from "react";
+import React, { useState } from "react";
 import {
+  ArrowDown,
   ArrowRight,
-  ArrowUpRight,
   BookOpen,
   CalendarDays,
+  Check,
   Layers,
   MessagesSquare,
-  Clock,
   Plus,
+  Menu,
+  X,
+  NotebookPen,
 } from "lucide-react";
-import { landscape } from "./Valley";
-import "./landing.css";
-
 const features = [
   [
     BookOpen,
@@ -36,7 +36,7 @@ const features = [
 ];
 const questions = [
   [
-    "Can I use Kivli without AI?",
+    "Can I use KYRIX without AI?",
     "Yes. Make notes and flashcards by hand, or use Auto schedule to plan from your goal and topic headings.",
   ],
   [
@@ -52,35 +52,35 @@ const questions = [
     "Open the planner to adjust a session’s date, task or duration. You can also drag sessions to another day, add breaks or export an iCalendar file.",
   ],
 ];
+const weekdays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+
 export default function Landing({ auth }) {
   const [days, setDays] = useState([0, 2, 4]);
   const [minutes, setMinutes] = useState(45);
-  const scenery = useMemo(() => ({ __html: landscape() }), []);
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("in-view");
-            observer.unobserve(entry.target);
-          }
-        }),
-      { threshold: 0.08 },
-    );
-    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
+  const [menu, setMenu] = useState(false);
+  const total = days.length * minutes;
   const start = () =>
     auth(1, { days: days.map((i) => (i + 1) % 7), duration: minutes });
-  const total = days.length * minutes;
+  const toggle = (i) =>
+    setDays((current) =>
+      current.includes(i) ? current.filter((d) => d !== i) : [...current, i],
+    );
   return (
-    <div className="public-page">
-      <header>
+    <div className="public-page" id="home">
+      <a className="skip-to" href="#week">
+        Skip to planner
+      </a>
+      <header className="site-head">
         <a href="#home" className="brand">
-          <img src="/kivli.svg" alt="" />
-          Kivli
+          <img src="/kyrix.svg" alt="" />
+          KYRIX
         </a>
-        <nav>
+        <nav
+          id="landing-nav"
+          aria-label="Main"
+          className={menu ? "expanded" : ""}
+          onClick={() => setMenu(false)}
+        >
           <a href="#how">How it works</a>
           <a href="#week">Study planner</a>
           <a href="#questions">FAQ</a>
@@ -90,113 +90,162 @@ export default function Landing({ auth }) {
             Sign in
           </button>
           <button className="primary" onClick={() => auth(1)}>
-            Get started
+            Get started <ArrowRight />
+          </button>
+          <button
+            className="menu-toggle flat"
+            aria-controls="landing-nav"
+            aria-expanded={menu}
+            aria-label={menu ? "Close navigation" : "Open navigation"}
+            onClick={() => setMenu(!menu)}
+          >
+            {menu ? <X /> : <Menu />}
           </button>
         </div>
       </header>
-      <div className="hero valley" id="home">
-        <div className="scenery" dangerouslySetInnerHTML={scenery} />
-        <h1>
-          Your study week,
-          <br />
-          <strong>planned.</strong>
-        </h1>
-        <p>
-          Pick a goal and a few free hours. Kivli builds a schedule you can
-          edit, one session at a time.
-        </p>
-        <div className="row cta">
-          <button className="primary" onClick={() => auth(1)}>
-            Plan my week <ArrowRight />
-          </button>
-        </div>
-      </div>
-      <section className="public-block reveal" id="how">
-        <h2>How it works</h2>
-        <div className="workflow">
-          {features.map(([Icon, name, detail], i) => (
-            <section key={name}>
-              <Icon />
-              <h3>{name}</h3>
-              <p>{detail}</p>
-            </section>
-          ))}
-        </div>
-      </section>
-      <section className="public-block reveal" id="week">
-        <div>
-          <h2>When can you study?</h2>
-          <p>Tap your study days and set the length of each session.</p>
-          <button disabled={!days.length} className="primary" onClick={start}>
-            Use this schedule <ArrowUpRight />
-          </button>
-        </div>
-        <div className="week-sample">
-          <div className="line">
-            <b>Weekly study time</b>
-            <Clock />
-          </div>
-          <strong aria-live="polite" key={total}>
-            {Math.floor(total / 60)}h {total % 60}m
-          </strong>
-          <div className="sample-days">
-            {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map(
-              (name, i) => (
-                <button
-                  key={name}
-                  aria-pressed={days.includes(i)}
-                  onClick={() =>
-                    setDays(
-                      days.includes(i)
-                        ? days.filter((j) => j !== i)
-                        : [...days, i],
-                    )
-                  }
-                >
-                  <span
-                    style={{ height: days.includes(i) ? minutes + "%" : "6%" }}
-                  />
-                  {name}
-                </button>
-              ),
-            )}
-          </div>
-          <label>
-            <span className="line">
-              Session length <b>{minutes} min</b>
+      <main className="site-content">
+        <section className="study-cover">
+          <div className="cover-copy">
+            <span className="section-label">
+              <NotebookPen size={16} /> Study planner
             </span>
-            <input
-              type="range"
-              min="10"
-              max="90"
-              step="5"
-              value={minutes}
-              onChange={(e) => setMinutes(+e.target.value)}
-            />
-          </label>
-        </div>
-      </section>
-      <section className="public-block reveal faq" id="questions">
-        <h2>Common questions</h2>
+            <h1>
+              Your study
+              <br />
+              week, <em>planned.</em>
+            </h1>
+            <p>
+              Turn your notes and free hours into a study plan you can adjust,
+              one session at a time.
+            </p>
+            <div className="cover-actions">
+              <button
+                className="primary"
+                onClick={days.length ? start : () => auth(1)}
+              >
+                Plan my week <ArrowRight />
+              </button>
+              <a href="#how">
+                How it works <ArrowDown size={16} />
+              </a>
+            </div>
+          </div>
+          <div className="paper-wrap">
+            <section
+              className="plan-sheet"
+              id="week"
+              aria-labelledby="planner-heading"
+            >
+              <div className="binding" aria-hidden="true">
+                {weekdays.map((d) => (
+                  <i key={d} />
+                ))}
+              </div>
+              <div className="sheet-heading">
+                <h2 id="planner-heading">Weekly planner</h2>
+                <CalendarDays />
+              </div>
+              <div className="sheet-total">
+                <span>Choose study days</span>
+                <strong aria-live="polite" aria-atomic="true">
+                  <span className="sr-only">Weekly study time </span>
+                  {Math.floor(total / 60)}h {total % 60}m
+                </strong>
+              </div>
+              <div
+                className="day-chart"
+                role="group"
+                aria-label="Choose study days"
+              >
+                {weekdays.map((d, i) => (
+                  <button
+                    key={d}
+                    aria-pressed={days.includes(i)}
+                    onClick={() => toggle(i)}
+                  >
+                    <span className="track">
+                      <span
+                        className="bar-fill"
+                        style={{
+                          height: days.includes(i)
+                            ? (minutes / 90) * 78 + 20 + "%"
+                            : "4px",
+                        }}
+                      >
+                        {days.includes(i) && <Check size={13} />}
+                      </span>
+                    </span>
+                    <span>{d}</span>
+                  </button>
+                ))}
+              </div>
+              <label className="duration-control">
+                <span>
+                  Session length <b>{minutes} min</b>
+                </span>
+                <input
+                  type="range"
+                  min="10"
+                  max="90"
+                  step="5"
+                  value={minutes}
+                  onChange={(e) => setMinutes(+e.target.value)}
+                />
+              </label>
+              <button
+                disabled={!days.length}
+                className="use-schedule"
+                onClick={start}
+              >
+                Use this schedule <ArrowRight size={16} />
+              </button>
+            </section>
+          </div>
+        </section>
+        <section id="how" className="study-tools">
+          <span className="section-label">How it works</span>
+          <h2>Inside your study workspace</h2>
+          <div className="feature-grid">
+            {features.map(([Icon, name, detail]) => (
+              <section key={name}>
+                <span className="feature-icon">
+                  <Icon />
+                </span>
+                <h3>{name}</h3>
+                <p>{detail}</p>
+              </section>
+            ))}
+          </div>
+        </section>
+        <section className="study-faq" id="questions">
+          <h2>
+            Common <br />
+            questions
+          </h2>
+          <div>
+            {questions.map(([q, a]) => (
+              <details key={q}>
+                <summary>
+                  {q}
+                  <Plus size={20} />
+                </summary>
+                <p>{a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      </main>
+      <footer className="site-foot">
         <div>
-          {questions.map(([q, a]) => (
-            <details key={q}>
-              <summary>
-                {q}
-                <Plus />
-              </summary>
-              <p>{a}</p>
-            </details>
-          ))}
+          <h2>Make your first plan.</h2>
+          <button onClick={() => auth(1)}>
+            Get started <ArrowRight />
+          </button>
         </div>
-      </section>
-      <footer className="public-block reveal">
-        <img src="/kivli.svg" width="72" alt="" />
-        <h2>Make your first plan</h2>
-        <button className="primary" onClick={() => auth(1)}>
-          Get started <ArrowRight />
-        </button>
-        <a href="#home">Back to top</a>
+        <div>
+          <span className="brand">KYRIX</span>
+          <a href="#home">Back to top ↑</a>
+        </div>
       </footer>
     </div>
   );

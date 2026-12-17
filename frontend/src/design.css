@@ -689,23 +689,6 @@ header .avatar {
   font-size: 1.2rem;
   white-space: pre-wrap;
 }
-#how {
-  max-width: 1120px;
-  padding-top: 44px;
-}
-#how h2 {
-  font-size: 1.8rem;
-  margin-bottom: 32px;
-}
-#how .grid {
-  gap: 40px;
-}
-#how svg.lucide {
-  width: 24px;
-  height: 24px;
-  color: var(--a);
-  margin-bottom: 12px;
-}
 #toast:not(:empty) {
   animation: notify-in 0.2s ease-out;
 }

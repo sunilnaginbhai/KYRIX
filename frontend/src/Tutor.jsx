@@ -80,16 +80,19 @@ function Answer({ message, onSave, onRetry }) {
           <Layers />
           Save flashcard
         </button>
-        <button className="flat" onClick={() => onRetry(message.q)}>
-          <RotateCcw />
-          Ask again
-        </button>
+        {onRetry && (
+          <button className="flat" onClick={() => onRetry(message.q)}>
+            <RotateCcw />
+            Ask again
+          </button>
+        )}
       </div>
     </section>
   );
 }
 export default function Tutor({
   data,
+  demo,
   books,
   subject,
   bookColor,
@@ -220,8 +223,8 @@ export default function Tutor({
           <nav className="tutor-rail" aria-label="Tutor workspace">
             <div className="line">
               <button className="flat brand" onClick={onBack}>
-                <img src="/kivli.svg" alt="" />
-                Kivli
+                <img src="/kyrix.svg" alt="" />
+                KYRIX
               </button>
               <button
                 className="flat"
@@ -384,7 +387,7 @@ export default function Tutor({
           )}
           <button
             className="flat clear"
-            disabled={!!pending || !messages.length}
+            disabled={demo || !!pending || !messages.length}
             aria-label="Clear conversation"
             title="Clear conversation"
             onClick={() => {
@@ -407,10 +410,14 @@ export default function Tutor({
           <div className="reading">
             {!messages.length && !pending && (
               <div className="welcome">
-                <img src="/kivli.svg" alt="" width="70" height="60" />
-                <h1>What’s your question?</h1>
+                <img src="/kyrix.svg" alt="" width="70" height="60" />
+                <h1>
+                  {demo ? "Explore the sample tutor" : "What’s your question?"}
+                </h1>
                 <p>
-                  {subject < 0 ? (
+                  {demo ? (
+                    "Read the sample conversation and save an answer as a flashcard."
+                  ) : subject < 0 ? (
                     "Type a question or open a notebook to use your notes."
                   ) : (
                     <>
@@ -419,25 +426,36 @@ export default function Tutor({
                     </>
                   )}
                 </p>
-                <div className="starter-list">
-                  {prompts.map(([label, prefix], i) => (
-                    <button key={label} onClick={() => fill(prefix)}>
-                      {i === 0 ? (
-                        <BookOpen />
-                      ) : i === 1 ? (
-                        <CircleHelp />
-                      ) : (
-                        <ListOrdered />
-                      )}
-                      {label}
-                      {mobile && <ChevronRight />}
-                    </button>
-                  ))}
-                </div>
+                {demo ? (
+                  <button className="sample-link" onClick={() => choose(0)}>
+                    Open {books[0]}
+                  </button>
+                ) : (
+                  <div className="starter-list">
+                    {prompts.map(([label, prefix], i) => (
+                      <button key={label} onClick={() => fill(prefix)}>
+                        {i === 0 ? (
+                          <BookOpen />
+                        ) : i === 1 ? (
+                          <CircleHelp />
+                        ) : (
+                          <ListOrdered />
+                        )}
+                        {label}
+                        {mobile && <ChevronRight />}
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
             )}
             {messages.map((m, i) => (
-              <Answer key={i} message={m} onSave={onSave} onRetry={fill} />
+              <Answer
+                key={i}
+                message={m}
+                onSave={onSave}
+                onRetry={demo ? null : fill}
+              />
             ))}
             {pending && (
               <section className="exchange">
@@ -453,75 +471,84 @@ export default function Tutor({
             {error && <p role="alert">{error}</p>}
           </div>
         </div>
-        <form
-          className="composer"
-          onSubmit={(e) => {
-            e.preventDefault();
-            send();
-          }}
-        >
-          <div className="writing">
-            <textarea
-              ref={input}
-              dir="auto"
-              placeholder="Ask a question…"
-              aria-label="Message AI Tutor"
-              maxLength={4000}
-              rows={2}
-              value={draft}
-              readOnly={!!pending}
-              onChange={(e) => setDraft(e.target.value)}
-              onKeyDown={(e) => {
-                if (
-                  e.key === "Enter" &&
-                  !e.shiftKey &&
-                  !e.nativeEvent.isComposing &&
-                  !matchMedia("(pointer: coarse)").matches
-                ) {
-                  e.preventDefault();
-                  send();
-                }
-              }}
-            />
-            <div className="line">
-              <button
-                className="flat"
-                type="button"
-                disabled={!!pending}
-                onClick={() => {
-                  if (mobile) setSide(false);
-                  onSources();
-                }}
-              >
-                <Paperclip />
-                {sources.length ? sources.length + " attached" : "Attach notes"}
-              </button>
-              {pending ? (
-                <button
-                  className="primary send"
-                  type="button"
-                  aria-label="Stop generating"
-                  onClick={() => abort.current?.abort()}
-                >
-                  <Square />
-                </button>
-              ) : (
-                <button
-                  className="primary send"
-                  aria-label="Send message"
-                  disabled={!draft.trim() || !!pending}
-                >
-                  <ArrowUp />
-                </button>
-              )}
-            </div>
+        {demo ? (
+          <div className="composer demo-tutor-note">
+            Demo conversation · Sign in to your own account to ask new
+            questions.
           </div>
-          <small>
-            {sources.length
-              ? "The tutor can read your selected excerpts."
-              : "Check answers against your notes."}
-          </small>
-        </form>
+        ) : (
+          <form
+            className="composer"
+            onSubmit={(e) => {
+              e.preventDefault();
+              send();
+            }}
+          >
+            <div className="writing">
+              <textarea
+                ref={input}
+                dir="auto"
+                placeholder="Ask a question…"
+                aria-label="Message AI Tutor"
+                maxLength={4000}
+                rows={2}
+                value={draft}
+                readOnly={!!pending}
+                onChange={(e) => setDraft(e.target.value)}
+                onKeyDown={(e) => {
+                  if (
+                    e.key === "Enter" &&
+                    !e.shiftKey &&
+                    !e.nativeEvent.isComposing &&
+                    !matchMedia("(pointer: coarse)").matches
+                  ) {
+                    e.preventDefault();
+                    send();
+                  }
+                }}
+              />
+              <div className="line">
+                <button
+                  className="flat"
+                  type="button"
+                  disabled={!!pending}
+                  onClick={() => {
+                    if (mobile) setSide(false);
+                    onSources();
+                  }}
+                >
+                  <Paperclip />
+                  {sources.length
+                    ? sources.length + " attached"
+                    : "Attach notes"}
+                </button>
+                {pending ? (
+                  <button
+                    className="primary send"
+                    type="button"
+                    aria-label="Stop generating"
+                    onClick={() => abort.current?.abort()}
+                  >
+                    <Square />
+                  </button>
+                ) : (
+                  <button
+                    className="primary send"
+                    aria-label="Send message"
+                    disabled={!draft.trim() || !!pending}
+                  >
+                    <ArrowUp />
+                  </button>
+                )}
+              </div>
+            </div>
+            <small>
+              {sources.length
+                ? "The tutor can read your selected excerpts."
+                : "Check answers against your notes."}
+            </small>
+          </form>
+        )}
       </div>
     </div>
   );

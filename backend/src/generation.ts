@@ -20,9 +20,9 @@ function provider() {
         model: process.env.AI_MODEL,
       };
 }
-generation.get("/capabilities", (_, res) => {
+generation.get("/capabilities", (req, res) => {
   const { url, model } = provider();
-  res.json({ ai: Boolean(url && model) });
+  res.json({ ai: !req.session.demoExpiry && Boolean(url && model) });
 });
 
 const requestSchema = z.object({
@@ -131,6 +131,10 @@ generation.post(
     message: { error: "Please wait a minute before generating more content." },
   }),
   async (req, res) => {
+    if (req.session.demoExpiry)
+      return res
+        .status(403)
+        .json({ error: "Sign in to your own account to use live AI." });
     const input = requestSchema.parse(req.body);
     const { kind, history, slots, ...context } = input;
     const { url, key, model } = provider();

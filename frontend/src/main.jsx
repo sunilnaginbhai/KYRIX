@@ -1,8 +1,17 @@
-﻿import Landing from "./Landing";
+import Landing from "./Landing";
 import { Tour, panel } from "./Panel";
 import { Builder } from "./Builder";
 import { readSource, storeSource } from "./generation";
 import React from "react";
+import { createRoot } from "react-dom/client";
+import {
+  BrowserRouter,
+  Navigate,
+  Route,
+  Routes,
+  useLocation,
+  useNavigate,
+} from "react-router-dom";
 const Tutor = React.lazy(() => import("./Tutor"));
 import { mount } from "./StudyView";
 import { bind, paint } from "./StudyView";
@@ -10,10 +19,28 @@ import "./utilities.css";
 import "./design.css";
 import "./studio.css";
 import "./phone.css";
+import "./landing.css";
 import { api } from "./api";
 
-const root = document.getElementById("root"),
-  box = document.querySelector("dialog"),
+let root;
+const pageRoutes = [
+  "/",
+  "/books",
+  "/plan",
+  "/calendar",
+  "/sources",
+  "/study",
+  "/flashcards",
+  "/quizzes",
+  "/revision",
+  "/progress",
+  "/wellbeing",
+  "/notifications",
+  "/settings",
+];
+let routerNavigate = () => {},
+  routerPath = "/";
+const box = document.querySelector("dialog"),
   toast = document.getElementById("toast");
 let account = false,
   version = 0,
@@ -40,8 +67,10 @@ function save() {
     });
 }
 let signupPrefs = {};
+let demo = false;
 function enter(user) {
   account = true;
+  demo = user.demo === true;
   version = user.version;
 
   D = {
@@ -79,7 +108,7 @@ function enter(user) {
     Object.assign(D, signupPrefs);
     D.onboarding = "setup";
   }
-  go(0, 0);
+  go(Math.max(0, pageRoutes.indexOf(routerPath)), 0);
   if (D.onboarding === "setup") builder("plan", true);
   else if (D.onboarding === "tour") tour();
 }
@@ -93,16 +122,17 @@ async function boot() {
   render();
 }
 async function login(o, f) {
+  if (box.querySelector('[aria-busy="true"]')) return;
   const submit = f.querySelector(".primary");
   submit.disabled = true;
+  submit.setAttribute("aria-busy", "true");
   try {
     enter(await api(o.name ? "/auth/register" : "/auth/login", "POST", o));
   } catch (e) {
     submit.disabled = false;
-    msg(e.message);
-    let err = f.querySelector("small");
+    submit.removeAttribute("aria-busy");
+    let err = f.querySelector(".auth-error");
     err.textContent = e.message;
-    err.className = "text-sm text-red-600";
   }
 }
 async function logout() {
@@ -148,7 +178,7 @@ const $ = (id) => document.getElementById(id),
   X = (i, a, t) => B("", a, i, "flat", t),
   map = (a, f) => a.map(f).join(""),
   range = (n) => Array.from({ length: n }, (_, i) => i),
-  logo = `<div class=brand><img src="/kivli.svg" alt=""><span>Kivli</span></div>`,
+  logo = `<div class=brand><img src="/kyrix.svg" alt=""><span>KYRIX</span></div>`,
   names =
     "Overview|My Notebooks|Study Planner|Calendar|My Sources|AI Tutor|Flashcards|Practice Quizzes|Revision Center|Progress Analytics|Wellbeing|Notifications|Settings".split(
       "|",
@@ -274,10 +304,17 @@ function modal(t, h) {
   );
   box.showModal();
 }
-function go(n, s = sub) {
+function go(n, s = sub, updateRoute = true) {
   closeBox();
   if (!account) return auth(0);
   page = n;
+  if (updateRoute) {
+    const path = pageRoutes[n] || "/";
+    if (path !== routerPath) {
+      routerPath = path;
+      routerNavigate(path);
+    }
+  }
   sub = n === 5 && (!subjects.length || s < 0) ? -1 : Math.max(0, +s);
   drawer = false;
   index = score = 0;
@@ -307,7 +344,7 @@ function render() {
       root,
       <React.Suspense
         fallback={
-          <div className="start-here" role="status">
+          <div className="app-loading" role="status">
             Opening tutor…
           </div>
         }
@@ -317,6 +354,7 @@ function render() {
           subject={sub}
           books={subjects}
           data={D}
+          demo={demo}
           onSelect={(i) => go(5, i)}
           onBack={() => go(0)}
           onNew={() => newBook()}
@@ -391,6 +429,7 @@ function builder(kind = "plan", first = false) {
             })),
           );
           if (first) {
+            D.priority = config.priority;
             D.days = config.days;
             D.start = config.at;
             D.duration = Number(config.duration);
@@ -732,7 +771,7 @@ function shell() {
     "",
     "avatar",
     "Profile",
-  )}</div></header><main class=stack>${content}</main></article>${phone.matches ? phoneTabs() : ""}</div>`;
+  )}</div></header><main class=stack>${demo ? `<div class="demo-notice"><span>Demo workspace · Alex’s study week</span>${B("Exit demo", logout, "log-out", "flat")}</div>` : ""}${content}</main></article>${phone.matches ? phoneTabs() : ""}</div>`;
 }
 function collapse() {
   if (phone.matches) {
@@ -1112,7 +1151,7 @@ function planner() {
         ),
     ) +
     roadmap() +
-    `<div class="card stack"><div class=line><div class=row>${
+    `<div class="card stack calendar-surface"><div class=line><div class=row>${
       B(
         D.hours + " h / day",
         (event) => {
@@ -1167,7 +1206,7 @@ function planner() {
           "",
           view === a ? "on" : "",
         ),
-    )}</div></div><div class="${m || w ? "week" : ""}">${map(dates, (d) => {
+    )}</div></div><div class="${m || w ? "week calendar-days" : ""}">${map(dates, (d) => {
       let events = list(
         D.events.filter(
           (e) => e.d === d && (sf < 0 || sf === e.s) && (!pf || pf === e.p),
@@ -1195,7 +1234,7 @@ function planner() {
                 event.dataTransfer.setData("text/plain", e.id);
               })}" data-click="${bind((event) => {
                 edit(e.id);
-              })}" class="wide left" style="border-left:3px solid ${bookColor(e.s)}">${e.status === "Done" ? "✓ " : ""}${e.t} ${e.k} · ${esc(e.title)}</button>`
+              })}" class="calendar-event"><span class="event-time">${e.status === "Done" ? "✓ " : ""}${e.t} · ${esc(e.k)}</span><span>${esc(e.title)}</span></button>`
             : eventRow(e),
         ) || (!w && !m ? empty : "")
       }</div>`;
@@ -1228,7 +1267,7 @@ function ics() {
         [
           "BEGIN:VCALENDAR",
           "VERSION:2.0",
-          "PRODID:-//Kivli//EN",
+          "PRODID:-//KYRIX//EN",
           ...D.events.flatMap((e) => [
             "BEGIN:VEVENT",
             "UID:" + e.id + "@studypilot",
@@ -1251,7 +1290,7 @@ function ics() {
       { type: "text/calendar" },
     ),
   );
-  a.download = "Kivli.ics";
+  a.download = "KYRIX.ics";
   a.click();
 }
 function auth(n, prefs = {}) {
@@ -1260,7 +1299,7 @@ function auth(n, prefs = {}) {
     n ? "Create account" : "Sign in",
     form(
       (n ? field("Name", "name", "") : "") +
-        field("Email", "email", "", "email") +
+        field("Email", "email", "", "email", "required autocomplete=email") +
         field(
           "Password",
           "password",
@@ -1269,19 +1308,35 @@ function auth(n, prefs = {}) {
           "required minlength=8 maxlength=256 autocomplete=" +
             (n ? "new-password" : "current-password"),
         ) +
-        '<small class="text-xs text-slate-500">Use at least 8 characters.</small>',
+        (n ? "<small>Use at least 8 characters.</small>" : "") +
+        '<small class="auth-error" role="alert"></small>',
       login,
       "Continue",
     ) +
       B(
         n ? "Sign in" : "Sign up",
         (event) => {
-          auth(1 - n);
+          auth(1 - n, prefs);
         },
         "",
         "flat",
-      ),
+      ) +
+      `<section class="demo-entry"><h3>Explore a student workspace</h3><p>Try Alex’s planner, notes and quizzes in a private four-hour demo.</p>${B("Try the demo", openDemo, "arrow-right")}</section>`,
   );
+}
+async function openDemo(event) {
+  const button = event.currentTarget;
+  if (box.querySelector('[aria-busy="true"]')) return;
+  button.disabled = true;
+  button.setAttribute("aria-busy", "true");
+  try {
+    enter(await api("/demo", "POST", { today }));
+  } catch (error) {
+    button.disabled = false;
+    button.removeAttribute("aria-busy");
+    const errorText = box.querySelector(".auth-error");
+    if (errorText) errorText.textContent = error.message;
+  }
 }
 function personal() {
   return (
@@ -1363,7 +1418,7 @@ function books() {
         "plus",
       ),
     ) +
-    "<div class=grid>" +
+    '<div class="grid notebook-grid">' +
     map(
       subjects,
       (s, i) =>
@@ -1897,7 +1952,7 @@ function saveSettings(o, f) {
 
 function search() {
   modal(
-    "Search Kivli",
+    "Search KYRIX",
     `<input id=searchbox autofocus placeholder="Pages, subjects, topics…" data-input="${bind(
       (event) => {
         results(event.currentTarget.value);
@@ -1941,4 +1996,42 @@ document.onkeydown = (e) => {
     collapse();
   }
 };
-boot();
+
+function App() {
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
+  const routeIndex = pageRoutes.indexOf(pathname);
+
+  React.useEffect(() => {
+    root = document.getElementById("app-content");
+    routerNavigate = navigate;
+    if (routeIndex < 0) {
+      routerPath = "/";
+      return;
+    }
+    routerPath = pathname;
+    if (account && page !== routeIndex) go(routeIndex, sub, false);
+  }, [navigate, pathname]);
+
+  React.useEffect(() => {
+    boot();
+  }, []);
+
+  if (routeIndex < 0) return <Navigate to="/" replace />;
+
+  return (
+    <div id="app-content">
+      <div className="app-loading" role="status">
+        Opening KYRIX…
+      </div>
+    </div>
+  );
+}
+
+createRoot(document.getElementById("root")).render(
+  <BrowserRouter>
+    <Routes>
+      <Route path="*" element={<App />} />
+    </Routes>
+  </BrowserRouter>,
+);

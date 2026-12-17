@@ -2,9 +2,14 @@
   assert = require("node:assert/strict"),
   fs = require("node:fs"),
   http = require("node:http"),
-  express = require("express");
+  express = require("express"),
+  path = require("node:path");
 const app = express();
 app.use(express.static("frontend/dist"));
+app.get(/.*/, (req, res, next) => {
+  if (!req.accepts("html")) return next();
+  res.sendFile(path.resolve("frontend/dist/index.html"));
+});
 const server = http.createServer(app);
 const date = new Date().toLocaleDateString("sv-SE");
 const sample = {
@@ -63,6 +68,21 @@ const pages = [
   "Notifications",
   "Settings",
 ];
+const routes = [
+  "/",
+  "/books",
+  "/plan",
+  "/calendar",
+  "/sources",
+  "/study",
+  "/flashcards",
+  "/quizzes",
+  "/revision",
+  "/progress",
+  "/wellbeing",
+  "/notifications",
+  "/settings",
+];
 (async () => {
   await new Promise((r) => server.listen(0, "127.0.0.1", r));
   const browser = await chromium.launch({ channel: "chrome" });
@@ -90,12 +110,16 @@ const pages = [
       p.getByRole("button", { name: label, exact: true }).first().click();
     const visit = async (i) => {
       if (await p.locator(".tutor").count()) await click("Back to dashboard");
-      if (i === 0) return;
+      if (i === 0) {
+        await p.waitForFunction((path) => location.pathname === path, routes[i]);
+        return;
+      }
       await click("Toggle sidebar");
       await p
         .locator("aside")
         .getByRole("button", { name: pages[i], exact: true })
         .click();
+      await p.waitForFunction((path) => location.pathname === path, routes[i]);
       if (i === 5) await p.waitForSelector(".composer");
     };
     const capture = async (name) => {
@@ -145,7 +169,9 @@ const pages = [
           ],
         };
         await p.reload();
-        await p.waitForSelector(".shell");
+        await p.waitForSelector(
+          p.url().endsWith("/study") ? ".tutor" : ".shell",
+        );
         for (const i of [0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 5]) {
           await visit(i);
           await capture(width + "-" + i);
@@ -178,6 +204,47 @@ const pages = [
       .click();
     assert.equal(await p.locator(".agenda-item.checked").count(), 2);
     await p.setViewportSize({ width: 390, height: 844 });
+    // Event labels must stay inside their own controls as the calendar reflows.
+    state = {
+      ...sample,
+      size: 21,
+      events: sample.events.map((event) => ({
+        ...event,
+        title:
+          "Practice converting minutes to hours before finding average speed",
+      })),
+    };
+    await p.reload();
+    for (const width of [320, 768, 900, 1440]) {
+      await p.setViewportSize({ width, height: 844 });
+      if (width <= 850) await visit(3);
+      else
+        await p
+          .locator("aside")
+          .getByRole("button", { name: "Calendar", exact: true })
+          .click();
+      const entries = p.locator(
+        width <= 850 ? ".agenda-body" : ".calendar-event",
+      );
+      await entries.first().waitFor();
+      const inside = await entries.evaluateAll((buttons) =>
+        buttons.every((button) => {
+          const bounds = button.getBoundingClientRect();
+          const text = document.createRange();
+          text.selectNodeContents(button);
+          return [...text.getClientRects()].every(
+            (r) =>
+              r.left >= bounds.left - 1 &&
+              r.right <= bounds.right + 1 &&
+              r.top >= bounds.top - 1 &&
+              r.bottom <= bounds.bottom + 1,
+          );
+        }),
+      );
+      assert(inside, "Calendar event content escapes its button at " + width);
+      await capture("calendar-" + width);
+    }
+    await p.setViewportSize({ width: 390, height: 844 });
     state = null;
     await p.reload();
     await p.waitForSelector(".public-page");
@@ -195,7 +262,7 @@ const pages = [
         await p.setViewportSize({ width, height });
         await p.waitForTimeout(250);
         await p.screenshot({
-          path: "screenshots/kivli-" + label + ".png",
+          path: "screenshots/kyrix-" + label + ".png",
           fullPage: true,
         });
       }

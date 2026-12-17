@@ -1,8 +1,9 @@
-﻿import { api } from "./api";
+﻿import { api, apiUrl } from "./api";
 
 export async function generateContent(payload, onUpdate, signal) {
-  const response = await fetch("/api/generate", {
+  const response = await fetch(apiUrl("/api/generate"), {
     method: "POST",
+    credentials: "include",
     headers: { "X-StudyPilot": "1", "Content-Type": "application/json" },
     body: JSON.stringify(payload),
     signal,

@@ -20,7 +20,7 @@ import "./design.css";
 import "./studio.css";
 import "./phone.css";
 import "./landing.css";
-import { api } from "./api";
+import { api, apiUrl } from "./api";
 
 let root;
 const pageRoutes = [
@@ -1576,7 +1576,7 @@ function preview(i) {
   let f = D.files[i];
   modal(
     esc(f.name),
-    `<div class=card><small>${esc(f.type)}${f.size ? " · " + esc(f.size) : ""}</small>${f.key ? `<a class="block py-2 underline" href="/api/files/${f.key}" download="${esc(f.name)}">Download original</a>` : ""}<h2>${esc(subjects[f.s])}</h2>${esc(f.body)}</div>${
+    `<div class=card><small>${esc(f.type)}${f.size ? " · " + esc(f.size) : ""}</small>${f.key ? `<a class="block py-2 underline" href="${esc(apiUrl("/api/files/" + f.key))}" download="${esc(f.name)}">Download original</a>` : ""}<h2>${esc(subjects[f.s])}</h2>${esc(f.body)}</div>${
       B("Rename", (event) => {
         renameFile(i);
       }) +

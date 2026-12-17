@@ -8,6 +8,15 @@ Run `npm ci` from the project root. If missing, copy `backend/.env.example` to `
 
 For a compiled app run `npm run build` followed by `npm start` and open http://localhost:4000. Only run one API server per port.
 
+## Separate Render services
+
+The frontend can be deployed as a Render Static Site and the backend as a Render Web Service. Leave **Root Directory** blank for both so npm uses the workspace lockfile.
+
+- Backend Web Service: build with `npm ci && npm run build -w backend`; start with `npm start -w backend`. Set `FRONTEND_ORIGIN` to the exact public frontend origin, such as `https://kyrix-frontend.onrender.com`, plus the backend environment variables below.
+- Frontend Static Site: build with `npm ci && npm run build -w frontend`; publish `frontend/dist`. Set `VITE_API_URL` to the backend origin, such as `https://kyrix-api.onrender.com`, without a trailing slash. This variable is used at build time, so redeploy after changing it.
+
+Use the actual Render service URLs in both settings. The frontend sends authenticated API requests to the backend, which allows only the configured frontend origin.
+
 ## Connect Groq
 
 Create a key at https://console.groq.com/keys and paste it after `GROQ_API_KEY=` in `backend/.env`. Development mode watches backend/.env. Restart the API after changes when using npm start. Keep the key out of browser code and version control. The default model is `openai/gpt-oss-20b`. Change GROQ_MODEL if needed. If GROQ_API_KEY is blank, the server can use AI_ENDPOINT, AI_MODEL and AI_KEY for another compatible endpoint.

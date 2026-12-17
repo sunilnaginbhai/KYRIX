@@ -9,6 +9,7 @@ import { randomBytes, scrypt, timingSafeEqual } from "node:crypto";
 import { promisify } from "node:util";
 import { rateLimit } from "express-rate-limit";
 import { z } from "zod";
+import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 config({
     path: fileURLToPath(new URL("../.env", import.meta.url)),
@@ -26,6 +27,24 @@ if (prod && !process.env.SESSION_SECRET)
 if (prod)
     app.set("trust proxy", 1);
 app.disable("x-powered-by");
+const frontendOrigin = process.env.FRONTEND_ORIGIN?.replace(/\/+$/, "");
+app.use("/api", (req, res, next) => {
+    const origin = req.get("Origin");
+    if (origin && frontendOrigin && origin !== frontendOrigin)
+        return res.sendStatus(403);
+    if (origin && frontendOrigin) {
+        res.set({
+            "Access-Control-Allow-Origin": frontendOrigin,
+            "Access-Control-Allow-Credentials": "true",
+            "Access-Control-Allow-Headers": "Content-Type, X-StudyPilot",
+            "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, OPTIONS",
+        });
+        res.vary("Origin");
+    }
+    if (req.method === "OPTIONS")
+        return origin && frontendOrigin ? res.sendStatus(204) : res.sendStatus(403);
+    next();
+});
 app.use("/api", (req, res, next) => {
     res.set({
         "Cache-Control": "no-store",
@@ -41,7 +60,7 @@ app.use("/api", (req, res, next) => {
     store: MongoStore.create({ client: mongo, dbName: db.databaseName }),
     cookie: {
         httpOnly: true,
-        sameSite: "lax",
+        sameSite: prod ? "none" : "lax",
         secure: prod,
         maxAge: 604800000,
     },
@@ -190,12 +209,15 @@ app.delete("/api/files/:id", async (req, res) => {
 });
 app.use("/api", generation);
 app.use("/api", (_req, res) => res.sendStatus(404));
-app.use(express.static(fileURLToPath(new URL("../../frontend/dist", import.meta.url))));
-app.get(/.*/, (req, res, next) => {
-    if (!req.accepts("html"))
-        return next();
-    res.sendFile(fileURLToPath(new URL("../../frontend/dist/index.html", import.meta.url)));
-});
+const frontendDist = fileURLToPath(new URL("../../frontend/dist", import.meta.url));
+if (existsSync(frontendDist)) {
+    app.use(express.static(frontendDist));
+    app.get(/.*/, (req, res, next) => {
+        if (!req.accepts("html"))
+            return next();
+        res.sendFile(fileURLToPath(new URL("../../frontend/dist/index.html", import.meta.url)));
+    });
+}
 const errors = (err, req, res, next) => {
     if (err.name === "TimeoutError")
         return res

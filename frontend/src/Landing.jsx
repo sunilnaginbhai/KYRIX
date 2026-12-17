@@ -1,4 +1,6 @@
 import React, { useState } from "react";
+import desktopPreview from "./previews/desktop.webp";
+import mobilePreview from "./previews/mobile.webp";
 import {
   ArrowDown,
   ArrowRight,
@@ -205,6 +207,18 @@ export default function Landing({ auth }) {
         <section id="how" className="study-tools">
           <span className="section-label">How it works</span>
           <h2>Inside your study workspace</h2>
+          <div className="workspace-previews">
+            <figure>
+              <img src={desktopPreview} width="1440" height="920" loading="lazy"
+                alt="KYRIX dashboard with a biology study roadmap, upcoming sessions and daily progress." />
+              <figcaption>Desktop overview</figcaption>
+            </figure>
+            <figure>
+              <img src={mobilePreview} width="390" height="844" loading="lazy"
+                alt="Phone planner showing the selected week and today's study sessions with times and tasks." />
+              <figcaption>Mobile study planner</figcaption>
+            </figure>
+          </div>
           <div className="feature-grid">
             {features.map(([Icon, name, detail]) => (
               <section key={name}>

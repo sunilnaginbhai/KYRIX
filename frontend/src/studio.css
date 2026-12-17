@@ -1,27 +1,29 @@
 ﻿body {
-  --bg: #f5f7fb;
+  --bg: #f4f6fa;
+  --b: #cdd7e5;
+  --line: #d4ddea;
+  --t: #102440;
+  --m: #50627c;
+  --positive: #00784e;
   --s: #fff;
-  --t: #16253c;
-  --m: #586980;
-  --b: #dce4ef;
   --a: #2455d8;
   --l: #eaf1ff;
-  --positive: #107967;
   --tint: color-mix(in srgb, var(--a) 6%, var(--s));
-  --line: color-mix(in srgb, var(--b) 75%, transparent);
   font-family: Inter, system-ui, sans-serif;
   line-height: 1.55;
 }
 body.dark {
-  --bg: #0e1624;
-  --t: #edf3fc;
-  --m: #a5b6cf;
-  --s: #162133;
-  --b: #2b3a52;
-  --l: #203659;
+  --bg: #0d1725;
+  --s: #162338;
+  --t: #f5f8ff;
+  --b: #394c68;
+  --line: #364962;
+  --m: #b4c3d8;
+  --positive: #53dca4;
   --a: #8db6ff;
-  --positive: #68d3bb;
+  --l: #203659;
 }
+
 body:has(dialog[open]) {
   overflow: hidden;
 }
@@ -673,4 +675,136 @@ body.touring .shell article {
 .plan-tools {
   justify-content: flex-end;
   margin-block: 5px;
+}
+
+.stats-grid .card {
+  border-top: 4px solid var(--a);
+  align-self: stretch;
+}
+.stats-grid .card:nth-child(3n + 2) {
+  border-top-color: var(--positive);
+}
+.stats-grid .card:nth-child(3n) {
+  border-top-color: #f07826;
+}
+.tutor-shell .starter-list svg:first-child {
+  color: white;
+  background: #2455d8;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  padding: 8px;
+}
+.tutor-shell .starter-list button:nth-child(2) svg:first-child {
+  background: #098454;
+}
+.tutor-shell .starter-list button:nth-child(3) svg:first-child {
+  background: #dc5909;
+}
+.tutor-shell .question {
+  background: #2455d8;
+  color: white;
+  padding: 11px 16px;
+}
+body .public-page {
+  --bg: #fff;
+  --s: white;
+  --t: #102440;
+  --b: #ccd7e6;
+}
+#how .workflow section svg.lucide {
+  background: #2455d8;
+  width: 42px;
+  height: 42px;
+  padding: 10px;
+  border-radius: 13px;
+  color: white;
+  grid-row: span 2;
+  margin-bottom: 0;
+}
+#how .workflow section:nth-child(2) svg.lucide {
+  background: #dc5909;
+}
+#how .workflow section:nth-child(3) svg.lucide {
+  background: #098454;
+}
+#how .workflow section:nth-child(4) svg.lucide {
+  background: #7344cc;
+}
+#week .sample-days button[aria-pressed="true"] span {
+  background: #078057;
+}
+#week .sample-days button[aria-pressed="true"]:nth-child(3n) span {
+  background: #dc5909;
+}
+#week .sample-days button[aria-pressed="true"]:nth-child(3n + 1) span {
+  background: #2455d8;
+}
+.desktop-summary {
+  background: #224fc4;
+  border: 1px solid #1847bd;
+  border-radius: 18px;
+  padding: 24px 28px;
+  gap: 18px;
+  color: white;
+  overflow-wrap: anywhere;
+}
+.desktop-summary h1 {
+  color: inherit;
+  margin: 0 0 4px;
+}
+.desktop-summary .muted {
+  color: #e3edff;
+}
+.desktop-summary button:not(.primary) {
+  color: #1847bd;
+  background: white;
+  border-color: white;
+}
+.desktop-summary button:not(.primary):hover {
+  background: #eaf1ff;
+}
+.desktop-summary .primary {
+  background: #ffac52;
+  color: #3a2107;
+  border-color: #ffac52;
+}
+.desktop-summary .primary:hover:not(:disabled) {
+  background: #ffc17d;
+}
+.desktop-summary button:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 3px;
+}
+.milestone > .grow {
+  border-inline-start: 3px solid var(--subject);
+  padding-inline-start: 12px;
+  border-radius: 3px 10px 10px 3px;
+}
+body.dark .milestone > .complete:first-child {
+  color: var(--bg);
+}
+.tutor-rail button svg.book-icon {
+  width: 28px;
+  height: 28px;
+  color: white;
+  border-radius: 8px;
+  padding: 6px;
+  flex-shrink: 0;
+}
+@media (min-width: 851px) {
+  .shell aside button.on {
+    background: #2455d8;
+    color: white;
+  }
+  .shell aside button.on svg {
+    color: inherit;
+  }
+  .shell .bar {
+    background: var(--positive);
+    max-width: 54px;
+  }
+  #how .workflow section {
+    border-color: var(--b);
+  }
 }

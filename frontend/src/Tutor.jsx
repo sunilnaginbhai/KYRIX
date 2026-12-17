@@ -92,6 +92,7 @@ export default function Tutor({
   data,
   books,
   subject,
+  bookColor,
   onBack,
   onSelect,
   onNew,
@@ -248,7 +249,14 @@ export default function Tutor({
                 disabled={!!pending}
                 onClick={() => choose(i)}
               >
-                {i < 0 ? <MessageSquare /> : <BookOpen />}
+                {i < 0 ? (
+                  <MessageSquare />
+                ) : (
+                  <BookOpen
+                    className="book-icon"
+                    style={{ backgroundColor: bookColor(i) }}
+                  />
+                )}
                 <span>{books[i] || "General chat"}</span>
               </button>
             ))}

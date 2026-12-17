@@ -313,6 +313,7 @@ function render() {
         }
       >
         <Tutor
+          bookColor={bookColor}
           subject={sub}
           books={subjects}
           data={D}
@@ -444,7 +445,7 @@ function roadmap() {
     }))
     .filter((p) => p.items.length);
   if (!plans.length) return "";
-  return `<section class="card roadmap stack"><div class=line><h3>Learning roadmap</h3>${B("New plan", () => builder(), "plus", "flat blue")}</div>${map(plans, (plan, i) => `<details ${i === 0 ? "open" : ""}><summary><span>${esc(plan.goal)}</span><small>${done(plan.items).length} / ${plan.items.length}</small></summary><progress value="${done(plan.items).length}" max="${plan.items.length}"></progress><div class="row plan-tools">${B("Edit goal", () => editGoal(plan), "pen", "flat")}${B("Add task", () => edit("", today, "Study", false, plan), "plus", "flat blue")}</div>${map(plan.items, (e) => `<div class="milestone row"><button class="flat ${e.status === "Done" ? "complete" : ""}" data-click="${bind(() => mark(e.id))}" aria-label="${e.status === "Done" ? "Undo task" : "Complete task"}">${I(e.status === "Done" ? "circle-check" : "check")}</button><button class="grow flat left" data-click="${bind(() => edit(e.id))}"><small>${fmt(e.d)} &middot; ${e.t} &middot; ${e.len} min</small><b>${esc(e.title)}</b><span>${esc(e.task)}</span></button>${X("pen", () => edit(e.id), "Edit session")}</div>`)}</details>`)}</section>`;
+  return `<section class="card roadmap stack"><div class=line><h3>Learning roadmap</h3>${B("New plan", () => builder(), "plus", "flat blue")}</div>${map(plans, (plan, i) => `<details ${i === 0 ? "open" : ""}><summary><span>${esc(plan.goal)}</span><small>${done(plan.items).length} / ${plan.items.length}</small></summary><progress value="${done(plan.items).length}" max="${plan.items.length}"></progress><div class="row plan-tools">${B("Edit goal", () => editGoal(plan), "pen", "flat")}${B("Add task", () => edit("", today, "Study", false, plan), "plus", "flat blue")}</div>${map(plan.items, (e) => `<div class="milestone row" style="--subject:${bookColor(e.s)}"><button class="flat ${e.status === "Done" ? "complete" : ""}" data-click="${bind(() => mark(e.id))}" aria-label="${e.status === "Done" ? "Undo task" : "Complete task"}">${I(e.status === "Done" ? "circle-check" : "check")}</button><button class="grow flat left" data-click="${bind(() => edit(e.id))}"><small>${fmt(e.d)} &middot; ${e.t} &middot; ${e.len} min</small><b>${esc(e.title)}</b><span>${esc(e.task)}</span></button>${X("pen", () => edit(e.id), "Edit session")}</div>`)}</details>`)}</section>`;
 }
 
 const phone = matchMedia("(max-width: 850px)");
@@ -896,7 +897,7 @@ function dashboard() {
   let a = daily(),
     v = pct(a),
     u = up();
-  return `<div class=line><div><h1>Good ${new Date().getHours() < 12 ? "morning" : new Date().getHours() < 17 ? "afternoon" : "evening"}, ${esc(D.name.split(" ")[0])}!</h1><span class=muted>${dt(today).toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric", year: "numeric" })}</span></div><div class=row>${B("Build a plan", () => builder(), "calendar-check")}${P(
+  return `<div class="line desktop-summary"><div><h1>Good ${new Date().getHours() < 12 ? "morning" : new Date().getHours() < 17 ? "afternoon" : "evening"}, ${esc(D.name.split(" ")[0])}!</h1><span class=muted>${dt(today).toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric", year: "numeric" })}</span></div><div class=row>${B("Build a plan", () => builder(), "calendar-check")}${P(
     "Add session",
     (event) => {
       edit();
@@ -920,7 +921,7 @@ function dashboard() {
         "",
         "flat wide left",
       ),
-  )}</div>${revision()}</div><div class=stack><div class=card><h3>Daily progress</h3><div class=ring style="background:conic-gradient(#2563eb ${v}%,var(--b) 0)"><div><h1 style="margin:0">${v}%</h1><small>${done(a).length} of ${a.length} sessions</small></div></div><div class=line><small>Study time</small><b>${sum(done(a))} / ${sum(a)} min</b></div></div>${
+  )}</div>${revision()}</div><div class=stack><div class=card><h3>Daily progress</h3><div class=ring style="background:conic-gradient(var(--positive) ${v}%,var(--b) 0)"><div><h1 style="margin:0">${v}%</h1><small>${done(a).length} of ${a.length} sessions</small></div></div><div class=line><small>Study time</small><b>${sum(done(a))} / ${sum(a)} min</b></div></div>${
     u
       ? `<div class="card stack"><span class=blue>Up next · ${u.t}</span><b>${esc(u.title)}</b>${P(
           "Start studying",

@@ -1,0 +1,200 @@
+﻿.hero.valley {
+  background: linear-gradient(#e6f3ff 0%, #fff 66%);
+  padding-bottom: 210px;
+}
+.valley::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 13%;
+  pointer-events: none;
+  background: linear-gradient(transparent, var(--bg) 96%);
+}
+.valley .art {
+  overflow: visible;
+}
+.flight {
+  position: absolute;
+  right: 10.5%;
+  top: 21%;
+  width: clamp(84px, 8.4vw, 145px);
+  z-index: -1;
+  transform: rotate(-9deg);
+  animation: take-off 1.85s cubic-bezier(0.23, 0.66, 0.25, 1) both;
+}
+.flight svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.glide {
+  animation: glide 3.6s ease-in-out infinite alternate;
+}
+.near-wing {
+  transform-origin: 57px 50px;
+  animation: wingbeat 1.4s ease-in-out infinite;
+}
+.far-wing {
+  transform-origin: 50px 42px;
+  animation: far-beat 1.4s ease-in-out infinite;
+}
+.cloud-bank {
+  animation: drift 26s ease-in-out infinite alternate;
+}
+.flock {
+  animation: soar 9s ease-in-out infinite alternate;
+}
+.valley .cta svg {
+  transition: transform 0.2s;
+}
+.valley .cta button:hover svg {
+  transform: translateX(4px);
+}
+.valley h1,
+.valley p,
+.valley .cta {
+  animation: rise 0.56s cubic-bezier(0.22, 0.9, 0.28, 1) backwards;
+}
+.valley p {
+  animation-delay: 0.11s;
+}
+.valley .cta {
+  animation-delay: 0.18s;
+}
+@keyframes take-off {
+  0% {
+    transform: translate(-70%, 212%) scale(0.7) rotate(-39deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  70% {
+    transform: translate(-28%, -6%) scale(0.94) rotate(-12deg);
+  }
+  100% {
+    transform: rotate(-9deg);
+  }
+}
+@keyframes glide {
+  from {
+    transform: translateY(5px) rotate(-2deg);
+  }
+  to {
+    transform: translateY(-9px) rotate(4deg);
+  }
+}
+@keyframes wingbeat {
+  0%,
+  44%,
+  100% {
+    transform: rotate(0) scaleY(1);
+  }
+  11%,
+  33% {
+    transform: rotate(-22deg) scaleY(0.48);
+  }
+  22% {
+    transform: rotate(6deg) scaleY(1.06);
+  }
+}
+@keyframes far-beat {
+  0%,
+  44%,
+  100% {
+    transform: rotate(0) scaleY(1);
+  }
+  11%,
+  33% {
+    transform: rotate(18deg) scaleY(0.44);
+  }
+  22% {
+    transform: rotate(-6deg) scaleY(1.04);
+  }
+}
+@keyframes drift {
+  from {
+    transform: translateX(-35px);
+  }
+  to {
+    transform: translateX(85px);
+  }
+}
+@keyframes soar {
+  to {
+    transform: translate(72px, -24px);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+@media (max-width: 1050px) {
+  .flight {
+    right: 6%;
+    width: 8.5vw;
+    top: 18%;
+  }
+  .hero.valley {
+    padding-top: 100px;
+  }
+}
+@media (max-width: 850px) {
+  .hero.valley {
+    padding: 104px 14px 180px;
+    min-height: 560px;
+  }
+  .hero.valley .art {
+    height: 78%;
+    top: auto;
+    bottom: 0;
+  }
+  .flight {
+    width: 68px;
+    top: 5%;
+    right: 14%;
+  }
+  .flock {
+    display: none;
+  }
+  .flight {
+    animation-name: arc-in;
+  }
+  @keyframes arc-in {
+    from {
+      transform: translate(-220%, 25%) rotate(-18deg);
+      opacity: 0;
+    }
+  }
+}
+@media (max-width: 560px) {
+  .hero.valley .art {
+    width: 152%;
+    left: -26%;
+    height: 65%;
+  }
+  .hero.valley p {
+    max-width: 95%;
+    text-wrap: balance;
+  }
+  .hero.valley h1 {
+    font-size: clamp(1.76rem, 8.25vw, 2.5rem);
+    letter-spacing: -0.05em;
+  }
+  .hero.valley {
+    padding: 93px 10px 172px;
+  }
+  .flight {
+    width: 60px;
+    right: 18%;
+    top: 5%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .valley * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

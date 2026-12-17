@@ -1,0 +1,299 @@
+﻿.public-page {
+  background: #fff;
+  color: #132844;
+  --bg: #fff;
+  --a: #2455d8;
+  --m: #526580;
+}
+.public-page > header {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  padding-block: 15px;
+  background: #ffffffed;
+  backdrop-filter: blur(14px);
+}
+.public-page a {
+  color: inherit;
+  text-decoration: none;
+  font-weight: 550;
+  transition: color 0.2s;
+}
+.public-page a:hover {
+  color: var(--a);
+}
+.public-page nav a {
+  color: var(--m);
+  font-size: 0.92rem;
+  position: relative;
+}
+.public-page nav a::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  inset-inline: 0;
+  height: 2px;
+  background: var(--a);
+  transform: scaleX(0);
+  transition: transform 0.22s;
+}
+.public-page nav a:hover::after {
+  transform: scaleX(1);
+}
+.public-page .brand {
+  font-size: 1.43rem;
+  font-weight: 720;
+  letter-spacing: -0.055em;
+}
+.public-page .hero,
+.public-page .public-block {
+  scroll-margin-top: 78px;
+}
+.public-page .hero strong {
+  color: var(--a);
+}
+.public-page .hero p {
+  line-height: 1.65;
+}
+.public-page .hero:after {
+  background: linear-gradient(transparent, #fff);
+}
+.public-page .public-block {
+  max-width: 1180px;
+  width: 89%;
+  margin: auto;
+  padding: clamp(56px, 7vw, 105px) 0;
+}
+.public-page .public-block h2 {
+  font-size: clamp(1.9rem, 3.3vw, 3rem);
+  letter-spacing: -0.045em;
+  font-weight: 650;
+  line-height: 1.14;
+  margin: 0 0 24px;
+  text-wrap: balance;
+}
+.public-page .public-block p {
+  font-size: 1.02rem;
+  line-height: 1.7;
+}
+.public-page #how {
+  padding-top: 48px;
+}
+.public-page #how h2 {
+  margin-bottom: 44px;
+}
+.workflow {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+}
+.workflow section {
+  border-top: 1px solid #d9e3f2;
+  padding-top: 26px;
+  transition:
+    transform 0.25s,
+    border-color 0.25s;
+}
+.workflow section:hover {
+  border-color: var(--a);
+  transform: translateY(-5px);
+}
+.workflow h3 {
+  font-size: 1.18rem;
+}
+.public-page #how svg {
+  height: 30px;
+  width: 30px;
+  color: #275dde;
+  margin-bottom: 20px;
+  transition: transform 0.2s;
+}
+.workflow section:hover svg {
+  transform: rotate(-7deg);
+}
+#week,
+.faq {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 9%;
+  align-items: center;
+}
+.public-page #week {
+  background: #eaf3ff;
+  border-radius: 26px;
+  padding: clamp(28px, 5vw, 76px);
+}
+#week p {
+  margin-bottom: 24px;
+}
+#week button.primary,
+.public-page footer button {
+  padding: 13px 20px;
+}
+.week-sample {
+  background: white;
+  padding: clamp(17px, 3vw, 36px);
+  border-radius: 18px;
+  box-shadow: 0 12px 45px #29497512;
+}
+.week-sample strong {
+  display: block;
+  font-size: 2.3rem;
+  font-weight: 650;
+  letter-spacing: -0.04em;
+  animation: arrive 0.22s;
+}
+.sample-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  margin-block: 10px 24px;
+}
+.sample-days button {
+  height: 112px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: transparent;
+  border: 0;
+  gap: 5px;
+  padding: 0;
+  font-size: 0.78rem;
+  color: var(--m);
+}
+.sample-days button span {
+  width: 85%;
+  min-height: 7px;
+  border-radius: 5px;
+  background: #dfe7f3;
+  transition:
+    background-color 0.25s,
+    height 0.26s ease-out;
+}
+.sample-days button[aria-pressed="true"] span {
+  background: var(--a);
+}
+.sample-days button:hover span {
+  background: #318784;
+}
+.week-sample input {
+  accent-color: var(--a);
+  width: 100%;
+  cursor: pointer;
+  padding: 0;
+  margin: 9px 0 0;
+}
+.faq {
+  align-items: start;
+}
+.faq details {
+  border-top: 1px solid #d9e3f2;
+}
+.faq summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 1.06rem;
+  font-weight: 580;
+  letter-spacing: -0.015em;
+  padding: 21px 0;
+}
+.faq summary:hover {
+  color: var(--a);
+}
+.faq summary svg {
+  transition: transform 0.2s;
+}
+.faq details[open] svg {
+  transform: rotate(45deg);
+}
+.faq details[open] p {
+  animation: arrive 0.2s;
+  margin-bottom: 24px;
+}
+.public-page footer.public-block {
+  border-top: 1px solid #d9e3f2;
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+}
+.public-page footer a {
+  font-size: 0.88rem;
+  color: var(--m);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.public-page) {
+    scroll-behavior: smooth;
+  }
+  .reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition:
+      opacity 0.55s,
+      transform 0.65s cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+  .reveal.in-view {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (max-width: 920px) {
+  .workflow {
+    grid-template-columns: 1fr 1fr;
+  }
+  #week,
+  .faq {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .public-page header nav {
+    display: none;
+  }
+}
+@media (max-width: 560px) {
+  .public-page .brand {
+    font-size: 1.12rem;
+    gap: 4px;
+  }
+  .public-page .brand img {
+    width: 31px;
+  }
+  .public-page header .row {
+    gap: 3px;
+  }
+  .public-page header button {
+    font-size: 0.84rem;
+    padding: 9px 7px;
+  }
+  .public-page .public-block {
+    width: 91%;
+  }
+  .workflow {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .workflow section {
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    gap: 0 16px;
+  }
+  .workflow section p {
+    grid-column: 2;
+  }
+  .public-page #week {
+    padding: 22px 16px;
+  }
+  .sample-days button {
+    font-size: 0.68rem;
+  }
+  .sample-days {
+    gap: 2px;
+  }
+  .public-page .hero p {
+    font-size: 0.97rem;
+  }
+}

@@ -52,7 +52,7 @@
       );
     })
     .listen(4459, "127.0.0.1");
-  const server = spawn(process.execPath, ["backend/dist/server.js"], {
+  const server = spawn(process.execPath, ["backend/src/server.js"], {
     env: {
       ...process.env,
       PORT: "4458",

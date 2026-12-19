@@ -1,3 +1,25 @@
+# KYRIX
+
+KYRIX helps students decide what to study next. Add notes, choose the days you have available and review a one- or two-week plan. Use the tutor to turn selected materials into notes, flashcards and practice quizzes.
+
+![KYRIX study dashboard](./screenshots/desktop-overview.png)
+
+## Try a study session
+
+1. Create a notebook called **Data Structures** and add a text file with three topics on separate lines — BFS, DFS and shortest paths.
+2. Select three study days and a 30-minute session length. Choose **Auto schedule** to try the planner without an AI key.
+3. Review the proposed sessions, move one to a different time and mark a task complete.
+
+[See the tutor](./screenshots/desktop-tutor.png) · [View the study flow test](./tests/study-flow.cjs)
+
+## How streamed plans work
+
+The [stream reader](./backend/src/records.js) buffers partial objects across chunks and tracks escaped quotes. If a response ends halfway through an object, it reports an error so an incomplete record can be rejected.
+
+Run `node --test tests/records.test.mjs` to check every split point in a sample response, including escaped quotes and nested objects. This check requires only Node.js.
+
+## Requirements
+
 Use Node.js 22.12+ or 24, npm and local MongoDB. No Docker required.
 
 ## Local setup

@@ -1,5 +1,3 @@
-﻿# KYRIX
-
 Use Node.js 22.12+ or 24, npm and local MongoDB. No Docker required.
 
 ## Local setup
@@ -67,3 +65,26 @@ After building, run `node tests/study-flow.cjs` with Chrome and local MongoDB ru
 At widths up to 850 px, the workspace uses a bottom tab bar, compact agenda and week/month calendar. Use the palette button in Books to choose a color for each notebook. Tap the notebook title in Tutor to open its drawer.
 
 Run `node tests/mobile.cjs` after building to check touch layouts at 320, 390 and 430 px. This test serves the built frontend with an isolated example workspace and does not use your account or API key. Set `CAPTURE=mobile-` to refresh mobile screenshots.
+## screenshots
+   ## Home:
+   
+<img width="1832" height="955" alt="image" src="https://github.com/user-attachments/assets/f72f3c07-7e55-45fd-95d7-b1dcfd6915fb" />
+
+   ## AI:
+   
+<img width="1840" height="954" alt="image" src="https://github.com/user-attachments/assets/957a2353-9090-450e-915f-d9a78a6416a5" />
+
+   ## Progress Analytics:
+   
+<img width="1827" height="947" alt="image" src="https://github.com/user-attachments/assets/e348525d-98a7-4a37-83f5-1edc4d4e7838" />
+  
+   ## Wellbeing:
+   
+<img width="1847" height="957" alt="image" src="https://github.com/user-attachments/assets/d63db84e-d5b6-43f8-8be5-a5c37cbcaa46" />
+  
+  ## Mobile:
+  
+<img width="390" height="844" alt="mobile-Djp8n94n" src="https://github.com/user-attachments/assets/900597ba-d44e-4a10-af06-f9a5ecb6d8cf" />
+
+
+
